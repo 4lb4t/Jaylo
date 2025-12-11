@@ -1,0 +1,233 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f8f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* ===== Gradient Sections ===== */
+.section {
+    padding: 70px 20px;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* different gradient colors */
+.about { background: linear-gradient(135deg, #d7eaff, #f0f9ff); }
+.projects { background: linear-gradient(135deg, #ffe6d9, #fff3ec); }
+.contact { background: linear-gradient(135deg, #e8ffd9, #f3ffec); }
+
+/* ===== Header / Nav ===== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, #74c0ff, #4dabf7);
+    padding: 10px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Mobile Menu */
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== Projects Cards ===== */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.project-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* ===== Contact Form ===== */
+form {
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #4dabf7;
+    color: white;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3b8ad9;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background: linear-gradient(135deg, #74c0ff, #4dabf7);
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+/* ===== Responsive Menu ===== */
+@media (max-width: 768px) {
+    .menu-btn { display: block; }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #4dabf7;
+        width: 200px;
+        padding: 20px;
+        flex-direction: column;
+        display: none;
+        border-radius: 10px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+.section-title {
+    display: inline-block;
+    padding: 10px 25px;
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #74c0ff, #4dabf7);
+    color: white;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(35px);
+    animation: fadeUp 1s ease-out forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project-card {
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeScale 1s ease-out forwards;
+}
+
+@keyframes fadeScale {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* stagger animation */
+.project-card:nth-child(1) { animation-delay: 0.2s; }
+.project-card:nth-child(2) { animation-delay: 0.4s; }
+.project-card:nth-child(3) { animation-delay: 0.6s; }
+
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.projects p {
+    max-width: 700px;
+    margin: auto;
+}
+
+.projects h3 {
+    text-align: center;
+}
+
+/* Scroll Reveal Base */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease-out, transform .8s ease-out;
+}
+
+/* When visible */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
